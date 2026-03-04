@@ -1,6 +1,12 @@
 # test-prompt-gemini-3.1-pro
 
+## Instructions
 Recommended: make a Python virtual environment for the dependencies. I called mine my-venv but whatever you call yours, add it to the .gitignore
+
+Do `pip install -r requirements.txt` then `python app.py`
+
+
+## Code info
 
 From: https://docs.google.com/document/d/1ks00xTnoW6rNgiwK8z40IU5mtYmyeACWrxtArWmCT-0/edit?tab=t.0
 
