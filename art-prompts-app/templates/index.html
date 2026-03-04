@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <h2>Welcome to Daily Art Prompts</h2>
+    <p>Dive into your creativity. Select a prompt below to see what others have made and share your own.</p>
+</div>
+
+<div class="prompt-grid">
+    {% for prompt in prompts %}
+    <a href="{{ url_for('view_prompt', prompt_id=prompt.id) }}" class="prompt-card">
+        <h3>{{ prompt.title }}</h3>
+        <p>{{ prompt.description }}</p>
+        <span class="date">{{ prompt.date_posted.strftime('%Y-%m-%d') }}</span>
+    </a>
+    {% endfor %}
+</div>
+{% endblock %}

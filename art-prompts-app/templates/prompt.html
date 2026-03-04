@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="prompt-header">
+    <h2>{{ prompt.title }}</h2>
+    <p>{{ prompt.description }}</p>
+</div>
+
+<div class="forum-container" id="forumContainer">
+    {% for response in prompt.responses %}
+    <div class="response-card">
+        <div class="response-user">{{ response.user.username }}</div>
+        <p class="response-text">{{ response.text }}</p>
+        {% if response.file_path %}
+            <img src="{{ url_for('static', filename='uploads/' + response.file_path) }}" alt="Art Response" class="response-img">
+        {% endif %}
+    </div>
+    {% else %}
+    <p class="no-responses">No responses yet. Be the first!</p>
+    {% endfor %}
+</div>
+
+{% if current_user.is_authenticated %}
+<div class="reply-box">
+    <h3>Post your response</h3>
+    <form method="POST" enctype="multipart/form-data">
+        <textarea name="text_response" rows="3" placeholder="Share your thoughts or describe your art..." required></textarea>
+        <div class="file-input-wrapper">
+            <label for="file_upload" class="file-label">Upload Artwork (Optional)</label>
+            <input type="file" name="file_upload" id="file_upload" accept="image/*">
+        </div>
+        <button type="submit" class="btn btn-primary">Submit Response</button>
+    </form>
+</div>
+{% else %}
+<div class="reply-box login-prompt">
+    <p>You must <a href="{{ url_for('login') }}">log in</a> to post a response.</p>
+</div>
+{% endif %}
+{% endblock %}
